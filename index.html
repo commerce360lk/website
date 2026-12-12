@@ -147,7 +147,7 @@ a{color:inherit}
 .smp .lead{color:#D9E1EE}
 .sg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
 .vid{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#132B4D;display:block;text-decoration:none;color:#fff;border:1px solid #2A4470}
-.vid svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.vid video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#132B4D}
 .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;background:var(--amber);display:grid;place-items:center;transition:transform .2s}
 .vid:hover .play{transform:translate(-50%,-50%) scale(1.08)}
 .vcap{position:absolute;left:0;right:0;bottom:0;padding:16px 20px;background:linear-gradient(transparent,rgba(8,20,40,.92));font-weight:700;font-size:17px}
@@ -162,23 +162,15 @@ a{color:inherit}
   <h2 data-i="p0">නොමිලේ පාඩමක්</h2>
   <p class="lead" data-i="p1">ලියාපදිංචි වෙන්න කලින් අපේ ඉගැන්වීමේ ක්‍රමය ඔබම බලන්න. වීඩියෝව සහ PDF සටහන සම්පූර්ණයෙන්ම නොමිලේ.</p>
   <div class="sg">
-   <a class="vid" id="sampleVideo" href="#join" aria-label="Free lesson video">
-    <svg class="bg" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-     <rect width="640" height="360" fill="#132B4D"/>
-     <text x="40" y="92" font-family="Montserrat,sans-serif" font-weight="800" font-size="44" fill="#1C3A63">Assets = Liabilities + Capital</text>
-     <g stroke="#2A4470" stroke-width="3" fill="none"><path d="M60 150h220M170 150v150"/><path d="M360 150h220M470 150v150"/></g>
-    </svg>
-    <span class="play"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#0B1F3A"/></svg></span>
-    <span class="vcap" data-i="p2">ගිණුම්කරණය – පාඩම 1: ගිණුම්කරණ සමීකරණය</span>
-   </a>
+   <div class="vid"><video id="sampleVideo" controls playsinline preload="metadata" poster="video-poster.jpg" aria-label="Commerce 360 – free lesson video"><source src="commerce360-intro.mp4" type="video/mp4"></video></div>
    <div>
     <ul class="inc">
-     <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4-2.5z" fill="#F5A623"/></svg><span data-i="p3"><b>සම්පූර්ණ පාඩම් වීඩියෝව</b>සැබෑ පන්තියක් ලෙසම – න්‍යාය, උදාහරණ සහ පසුගිය ප්‍රශ්න.</span></li>
+     <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4-2.5z" fill="#F5A623"/></svg><span data-i="p3"><b>කෙටි පාඩම් වීඩියෝව</b>Commerce 360 හැඳින්වීම සහ ගිණුම්කරණ සමීකරණය – උදාහරණයක් සමඟ.</span></li>
      <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg><span data-i="p4"><b>PDF පාඩම් සටහන</b>පන්තියේදී භාවිතා කරන සටහනම – වගු සහ ක්‍රියාකාරකම් සමඟ.</span></li>
      <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-i="p5"><b>ඉක්මන් පරීක්ෂණය</b>ඔබ ඉගෙන ගත් දේ තහවුරු කරගන්න ප්‍රශ්න කිහිපයක්.</span></li>
     </ul>
     <div class="btns"><a class="btn b1" id="samplePdf" href="#join" data-i="p6">PDF සටහන ලබාගන්න</a><a class="btn b2" href="#join" data-i="p7">සම්පූර්ණ කෝස් එකට එක්වන්න</a></div>
-    <p class="soon" data-i="p8">වීඩියෝව සහ PDF සටහන 2026 දෙසැම්බර් අවසානයේ මෙහි පළ කෙරේ.</p>
+    <p class="soon" data-i="p8">PDF සටහන 2026 දෙසැම්බර් අවසානයේ මෙහි පළ කෙරේ.</p>
    </div>
   </div>
  </div>
@@ -435,11 +427,11 @@ w7:"Only <span class=\"nw\">Rs. 1,200</span> a month per subject. PDF lesson not
 p0:"Free lesson",
 p1:"See how we teach before you register. The video and the PDF notes are completely free.",
 p2:"Accounting – Lesson 1: The accounting equation",
-p3:"<b>Full lesson video</b>Just like a real class: theory, examples and past paper questions.",
+p3:"<b>Short lesson video</b>An introduction to Commerce 360 and the accounting equation, with a worked example.",
 p4:"<b>PDF lesson notes</b>The same notes we use in class, with tables and activities.",
 p5:"<b>Quick check</b>A few questions to confirm what you have learned.",
 p6:"Get the PDF notes",p7:"Join the full course",
-p8:"The video and PDF notes will be posted here by the end of December 2026.",
+p8:"The PDF notes will be posted here by the end of December 2026.",
 j0:"The three subjects, month by month",
 j1:"Following the NIE syllabus: Phase 1 (January–April) covers the theory quickly. May–July is past papers and model papers.",
 tA:"Thursday 7.00 p.m.",tB:"Saturday 3.00 p.m.",tE:"Tuesday 7.00 p.m.",
